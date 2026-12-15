@@ -18,6 +18,7 @@ jobs:
         run: |
           cd llama.cpp/examples/llama.android
           sed -i 's/minSdk = 33/minSdk = 29/' app/build.gradle.kts lib/build.gradle.kts
+          sed -i 's/return __android_log_is_loggable(prio, LOG_TAG, LOG_MIN_LEVEL);/return prio >= LOG_MIN_LEVEL;/' lib/src/main/cpp/logging.h
       - name: Install SDK parts
         run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses < <(yes) && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.31.6" "ndk;29.0.13113456" "platforms;android-36"
       - name: Build
