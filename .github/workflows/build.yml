@@ -12,7 +12,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Get llama.cpp
         run: git clone --depth 1 https://github.com/ggml-org/llama.cpp
       - name: Allow Android 10
