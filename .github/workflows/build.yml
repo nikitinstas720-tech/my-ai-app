@@ -19,7 +19,7 @@ jobs:
           cd llama.cpp/examples/llama.android
           sed -i 's/minSdk = 33/minSdk = 29/' app/build.gradle.kts lib/build.gradle.kts
       - name: Install SDK parts
-        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.31.6" "ndk;29.0.13113456" "platforms;android-36"
+        run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses < <(yes) && $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.31.6" "ndk;29.0.13113456" "platforms;android-36"
       - name: Build
         run: |
           cd llama.cpp/examples/llama.android
